@@ -116,4 +116,4 @@ allure serve allure-results
 - Тест-план: *https://matruk-alex.yonote.ru/share/eee24062-146b-458f-8711-7c9fd5374be0*
 - Репозиторий GitHub: *https://github.com/aleksandrmatruk/skyPro_diploma*
 - Отчёт Allure: 
-![Снимок экрана 2026-12-16 142025.png](../../../matru/OneDrive/%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F/Screenshots/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0%202026-12-16%20142025.png)
+<img width="3823" height="1902" alt="Снимок экрана 2026-12-16 142025" src="https://github.com/user-attachments/assets/13f07c13-05fd-41b9-89f8-f2265463dfe1" />
