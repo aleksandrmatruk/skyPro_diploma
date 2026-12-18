@@ -1,11 +1,9 @@
-import time
-
 import allure
 import pytest
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 
 from pages.login_page import LoginPage
 from pages.projects_page import ProjectsPage
@@ -13,7 +11,6 @@ from pages.projects_page import ProjectsPage
 
 @pytest.fixture(scope="function")
 def driver() -> webdriver.Chrome:
-    """Фикстура для запуска браузера Chrome."""
     driver = webdriver.Chrome()
     driver.maximize_window()
     yield driver
@@ -95,8 +92,10 @@ def test_open_project(driver: webdriver.Chrome) -> None:
 
     with allure.step("Проверка, что открылась доска проекта"):
         WebDriverWait(driver, 10).until(
-            EC.presence_of_element_located((By.XPATH, "//*[contains(text(), 'Новая колонка') or contains(text(), 'Добавить задачу')]"))
+            EC.presence_of_element_located(
+                (By.XPATH, "//*[contains(text(), 'Новая колонка') or contains(text(), 'Добавить задачу')]"))
         )
+
 
 @allure.title("Выход из аккаунта")
 @allure.story("UI Авторизация")
@@ -121,7 +120,6 @@ def test_logout(driver: webdriver.Chrome) -> None:
         logout_btn.click()
 
     with allure.step("Проверка, что появилось окно авторизации"):
-        # Ищем ЛЮБОЙ элемент (div, button, a) с текстом "Войти"
         WebDriverWait(driver, 15).until(
             EC.presence_of_element_located((By.XPATH, "//*[text()='Войти']"))
         )

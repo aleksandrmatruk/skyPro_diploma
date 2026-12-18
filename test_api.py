@@ -1,10 +1,12 @@
 import allure
 import pytest
 import requests
+
 from api_client import YouGileApi
 from config import COLUMN_ID, BASE_URL, TOKEN
 
 api = YouGileApi()
+
 
 @allure.title("Получение списка пользователей")
 @allure.story("API Пользователи")
@@ -15,6 +17,7 @@ def test_get_users() -> None:
 
     with allure.step("Проверка статус-кода 200"):
         assert response.status_code == 200
+
 
 @allure.title("Создание задачи с валидными данными")
 @allure.story("API Задачи")
@@ -29,7 +32,8 @@ def test_create_task_positive() -> None:
     with allure.step("Проверка наличия ID в ответе"):
         assert "id" in response.json()
 
-@allure.title("Создание задачи с пустым названием (негативный)")
+
+@allure.title("Создание задачи с пустым названием")
 @allure.story("API Задачи")
 @pytest.mark.api
 def test_create_task_negative_empty_title() -> None:
@@ -38,6 +42,7 @@ def test_create_task_negative_empty_title() -> None:
 
     with allure.step("Проверка статус-кода 400"):
         assert response.status_code == 400
+
 
 @allure.title("Получение списка проектов")
 @allure.story("API Проекты")
@@ -49,7 +54,8 @@ def test_get_projects() -> None:
     with allure.step("Проверка статус-кода 200"):
         assert response.status_code == 200
 
-@allure.title("Получение списка пользователей с невалидным токеном (негативный)")
+
+@allure.title("Получение списка пользователей с невалидным токеном")
 @allure.story("API Пользователи")
 @pytest.mark.api
 def test_get_users_invalid_token() -> None:
@@ -59,4 +65,3 @@ def test_get_users_invalid_token() -> None:
 
     with allure.step("Проверка статус-кода 401"):
         assert response.status_code == 401
-

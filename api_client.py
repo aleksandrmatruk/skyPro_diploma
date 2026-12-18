@@ -1,5 +1,7 @@
 import requests
+
 from config import BASE_URL, TOKEN
+
 
 class YouGileApi:
     def __init__(self) -> None:
