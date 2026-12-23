@@ -17,6 +17,20 @@ def driver() -> webdriver.Chrome:
     driver.quit()
 
 
+@pytest.fixture
+def ensure_project(driver: webdriver.Chrome) -> None:
+    login_page = LoginPage(driver)
+    projects_page = ProjectsPage(driver)
+    login_page.login()
+
+    project_name = "Автотестовый проект"
+    if not projects_page.is_project_displayed(project_name):
+        projects_page.click_add_project()
+        projects_page.click_task_project_type()
+        projects_page.fill_project_name(project_name)
+        projects_page.click_save_project()
+
+
 @allure.title("Успешная авторизация в YouGile")
 @allure.story("UI Авторизация")
 @pytest.mark.ui
@@ -62,39 +76,26 @@ def test_create_project(driver: webdriver.Chrome) -> None:
 @allure.title("Отображение созданного проекта на странице")
 @allure.story("UI Проекты")
 @pytest.mark.ui
-def test_project_is_displayed(driver: webdriver.Chrome) -> None:
-    login_page = LoginPage(driver)
+def test_project_is_displayed(ensure_project, driver: webdriver.Chrome) -> None:
     projects_page = ProjectsPage(driver)
     project_name = "Автотестовый проект"
 
-    with allure.step("Авторизация"):
-        login_page.login()
-
     with allure.step("Проверка, что созданный проект отображается в списке"):
-        assert projects_page.is_project_displayed(project_name), f"Проект '{project_name}' не найден на странице!"
+        assert projects_page.is_project_displayed(project_name), f"Проект '{project_name}' не найден на странице"
 
 
 @allure.title("Переход в созданный проект")
 @allure.story("UI Проекты")
 @pytest.mark.ui
-def test_open_project(driver: webdriver.Chrome) -> None:
-    login_page = LoginPage(driver)
+def test_open_project(ensure_project, driver: webdriver.Chrome) -> None:
+    projects_page = ProjectsPage(driver)
     project_name = "Автотестовый проект"
 
-    with allure.step("Авторизация"):
-        login_page.login()
-
     with allure.step("Клик по карточке проекта"):
-        project_card = WebDriverWait(driver, 10).until(
-            EC.element_to_be_clickable((By.XPATH, f"//*[contains(text(), '{project_name}')]"))
-        )
-        project_card.click()
+        projects_page.open_project(project_name)
 
     with allure.step("Проверка, что открылась доска проекта"):
-        WebDriverWait(driver, 10).until(
-            EC.presence_of_element_located(
-                (By.XPATH, "//*[contains(text(), 'Новая колонка') or contains(text(), 'Добавить задачу')]"))
-        )
+        projects_page.wait_for_board()
 
 
 @allure.title("Выход из аккаунта")
@@ -119,7 +120,7 @@ def test_logout(driver: webdriver.Chrome) -> None:
         )
         logout_btn.click()
 
-    with allure.step("Проверка, что появилось окно авторизации"):
-        WebDriverWait(driver, 15).until(
+    with allure.step("Проверка, что пользователь вышел из аккаунта"):
+        WebDriverWait(driver, 10).until(
             EC.presence_of_element_located((By.XPATH, "//*[text()='Войти']"))
         )

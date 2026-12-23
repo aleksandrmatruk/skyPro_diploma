@@ -1,9 +1,8 @@
 import allure
 import pytest
-import requests
 
 from api_client import YouGileApi
-from config import COLUMN_ID, BASE_URL, TOKEN
+from config import COLUMN_ID
 
 api = YouGileApi()
 
@@ -49,7 +48,7 @@ def test_create_task_negative_empty_title() -> None:
 @pytest.mark.api
 def test_get_projects() -> None:
     with allure.step("Отправка GET запроса на /projects"):
-        response = requests.get(f"{BASE_URL}/projects", headers={"Authorization": f"Bearer {TOKEN}"})
+        response = api.get_projects()
 
     with allure.step("Проверка статус-кода 200"):
         assert response.status_code == 200
@@ -60,8 +59,7 @@ def test_get_projects() -> None:
 @pytest.mark.api
 def test_get_users_invalid_token() -> None:
     with allure.step("Отправка GET запроса с неверным токеном"):
-        headers = {"Authorization": "Bearer invalid_token_123"}
-        response = requests.get(f"{BASE_URL}/users", headers=headers)
+        response = api.get_users_with_token("invalid_token_123")
 
     with allure.step("Проверка статус-кода 401"):
         assert response.status_code == 401

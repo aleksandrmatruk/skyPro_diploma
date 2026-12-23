@@ -1,5 +1,5 @@
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
-from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support import expected_conditions as EC
 
 from pages.base_page import BasePage
@@ -11,7 +11,7 @@ class ProjectsPage(BasePage):
     PROJECT_NAME_INPUT = (By.CSS_SELECTOR, "input[placeholder*='Введите название проекта']")
     SAVE_PROJECT_BTN = (By.XPATH, "//*[@role='button' and contains(., 'Добавить проект с задачами')]")
 
-    def __init__(self, driver: WebDriver) -> None:
+    def __init__(self, driver) -> None:
         super().__init__(driver)
 
     def click_add_project(self) -> None:
@@ -29,7 +29,22 @@ class ProjectsPage(BasePage):
 
     def is_project_displayed(self, project_name: str) -> bool:
         try:
-            self.wait.until(EC.presence_of_element_located((By.XPATH, f"//*[text()='{project_name}']")))
+            self.wait.until(
+                EC.presence_of_element_located((By.XPATH, f"//*[text()='{project_name}']"))
+            )
             return True
-        except:
+        except TimeoutException:
             return False
+
+    def open_project(self, project_name: str) -> None:
+        project_card = self.wait.until(
+            EC.element_to_be_clickable((By.XPATH, f"//*[contains(text(), '{project_name}')]"))
+        )
+        project_card.click()
+
+    def wait_for_board(self) -> None:
+        self.wait.until(
+            EC.presence_of_element_located(
+                (By.XPATH, "//*[contains(text(), 'Новая колонка') or contains(text(), 'Добавить задачу')]")
+            )
+        )

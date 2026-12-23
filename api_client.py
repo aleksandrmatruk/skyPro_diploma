@@ -20,3 +20,10 @@ class YouGileApi:
             "columnId": column_id
         }
         return requests.post(f"{self.base_url}/tasks", headers=self.headers, json=payload)
+
+    def get_projects(self) -> requests.Response:
+        return requests.get(f"{self.base_url}/projects", headers=self.headers)
+
+    def get_users_with_token(self, token: str) -> requests.Response:
+        headers = {"Authorization": f"Bearer {token}"}
+        return requests.get(f"{self.base_url}/users", headers=headers)
