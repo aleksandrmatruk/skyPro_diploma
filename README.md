@@ -115,4 +115,4 @@ allure serve allure-results
 
 - Итоговый отчет: *[ссылка](https://matruk-alex.yonote.ru/share/e0b2fd6d-9e63-47ea-b23e-fe43cda37ea2)*
 - Отчёт Allure: 
-<img width="3823" height="1902" alt="Снимок экрана 2026-12-16 142025" src="https://github.com/user-attachments/assets/13f07c13-05fd-41b9-89f8-f2265463dfe1" />
+<img width="1000" height="500" alt="Снимок экрана 2026-12-16 142025" src="https://github.com/user-attachments/assets/13f07c13-05fd-41b9-89f8-f2265463dfe1" />
